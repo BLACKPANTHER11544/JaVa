@@ -3,7 +3,7 @@ package Quetions.Greedy.medium;
 import java.util.Arrays;
 
 public class AssignCookies {
-    // t.c-> O(min(student.length, cookies.length)), s.c -> O(1);
+    // t.c-> O(min(student.length, cookies.length))+O(nlogn), s.c -> O(1);
     public static int find(int[] student, int[] cookies) {
         Arrays.sort(student);
         Arrays.sort(cookies);
