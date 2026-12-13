@@ -32,24 +32,9 @@ public class NumberOfSubStringContainingAllCharacter {
         return count;
     }
 
-    public static int findnumber(String s) {
-        int left = 0;
-        int right = 0;
-        int count = 0;
-        while (right < s.length()) {
-            if (contains(left, right, s)) {
-                count++;
-            } else {
-                left++;
-            }
-            right++;
-        }
-        return count;
-    }
-
     public static void main(String[] args) {
         String str = "abcba";
         System.out.println(NumberOfSubStringContainingAllCharacter.findNumberOfSubstring(str));
-        System.out.println(NumberOfSubStringContainingAllCharacter.findnumber(str));
+
     }
 }
