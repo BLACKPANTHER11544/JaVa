@@ -2,6 +2,7 @@ package Quetions.StackAndQueue.medium;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Stack;
 
 public class NextGreatestELement {
     // t.c -> O(n^2) ,s.c -> O(n)
@@ -29,8 +30,28 @@ public class NextGreatestELement {
         return ans;
     }
 
+    // t.c-> O(n), s.c->O(n)
+    public static int[] find1(int[] arr) {
+        int[] result = new int[arr.length];
+        Stack<Integer> stack = new Stack<>();
+        int i = arr.length - 1;
+        while (i >= 0) {
+            while (!stack.isEmpty() && stack.peek() <= arr[i]) {
+                stack.pop();
+            }
+            if (stack.isEmpty()) {
+                result[i] = -1;
+            } else {
+                result[i] = stack.peek();
+            }
+            stack.push(arr[i]);
+            i--;
+        }
+        return result;
+    }
+
     public static void main(String[] args) {
         int[] arr = { 6, 8, 0, 1, 3 };
-        System.out.println(Arrays.toString(NextGreatestELement.find(arr)));
+        System.out.println(Arrays.toString(NextGreatestELement.find1(arr)));
     }
 }
